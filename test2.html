@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Spoon Restaurant</title>
+  <!-- Google Fonts & EmailJS (keep original) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      color: #333;
+    }
+    section {
+      padding: 100px 10%;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .btn {
+      padding: 14px 30px;
+      background: #ff6b35;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: #e0552d;
+    }
+
+    /* ========== PROGRESS BAR ========== */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #ff6b35;
+      width: 0%;
+      z-index: 9999;
+    }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    nav h3 {
+      font-size: 1.5rem;
+      color: #ff6b35;
+    }
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ff6b35;
+    }
+    #reserveBtn {
+      background: #ff6b35;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+    }
+    #reserveBtn:hover {
+      background: #e0552d;
+      color: white;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    /* ========== ABOUT SECTION ========== */
+    .about-container {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    .about-image {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ========== MENU ========== */
+    .filter-buttons {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .filter-buttons button {
+      padding: 10px 25px;
+      margin: 5px;
+      border: none;
+      background: #eee;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .filter-buttons button:hover {
+      background: #ff6b35;
+      color: white;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .menu-item {
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      transition: transform 0.3s;
+    }
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .menu-info {
+      padding: 20px;
+    }
+    .menu-info h3 {
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+    .menu-info p {
+      color: #666;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #ff6b35;
+      font-size: 1.3rem;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .testimonial-card {
+      background: #f9f9f9;
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .testimonial-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #ff6b35;
+    }
+    .testimonial-card h4 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+    .testimonial-card .position {
+      color: #ff6b35;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      color: #555;
+    }
+
+    /* ========== GALLERY ========== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ========== LIGHTBOX ========== */
+    #lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border: 5px solid white;
+      border-radius: 5px;
+    }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-container {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .contact-info {
+      flex: 1;
+      min-width: 280px;
+    }
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .contact-info p {
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .contact-info i {
+      font-size: 1.5rem;
+      color: #ff6b35;
+      width: 30px;
+    }
+    .map-placeholder {
+      flex: 1;
+      min-width: 280px;
+      background: #e0e0e0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 250px;
+      color: #777;
+      font-weight: 500;
+      background-image: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .map-placeholder::after {
+      content: "📍 Golden Spoon Location";
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-size: 1rem;
+    }
+
+    /* ========== MODAL ========== */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10001;
+    }
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .modal-content h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 14px 16px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      font-size: 1rem;
+    }
+    .modal-content button {
+      width: 100%;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    #status {
+      margin-top: 15px;
+      text-align: center;
+      color: green;
+      font-weight: 500;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    footer p {
+      margin: 5px 0;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #ff6b35;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 15px;
+      }
+      .about-container {
+        flex-direction: column;
+      }
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress"></div>
+
+<!-- NAVBAR (updated with new links) -->
+<nav>
+  <h3>Golden Spoon</h3>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" id="reserveBtn">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div>
+    <h1>50% Off Dinner Weekend</h1>
+    <p>Luxury dining experience • Exquisite flavors • Cozy atmosphere</p>
+    <button class="btn" id="heroReserve">Book Table</button>
+  </div>
+</section>
+
+<!-- ABOUT SECTION (new) -->
+<section id="about">
+  <h2>About Golden Spoon</h2>
+  <div class="about-container">
+    <div class="about-text">
+      <p>Founded in 2010, Golden Spoon has been a beacon of culinary excellence. We blend traditional recipes with modern techniques to create unforgettable dishes. Our chefs use only the freshest locally-sourced ingredients.</p>
+      <p>Whether you're joining us for a romantic dinner, family celebration, or business meeting, our warm ambiance and attentive service will make your experience truly special.</p>
+      <p>✨ Open daily: 11:00 AM – 11:00 PM</p>
+      <a href="#contact" class="btn" style="margin-top: 15px;">Visit Us</a>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant interior">
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION (expanded) -->
+<section id="menu">
+  <h2>Our Menu</h2>
+  <div class="filter-buttons">
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('burger')">Burger</button>
+    <button onclick="filterMenu('steak')">Steak</button>
+    <button onclick="filterMenu('salad')">Salad</button>
+    <button onclick="filterMenu('dessert')">Dessert</button>
+  </div>
+
+  <div class="menu-grid" id="menu-grid">
+    <!-- Burger items (existing + new) -->
+    <div class="menu-item burger">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classic Burger">
+      <div class="menu-info">
+        <h3>Classic Burger</h3>
+        <p>Juicy beef patty, lettuce, tomato, cheddar, special sauce.</p>
+        <span class="price">$12.99</span>
+      </div>
+    </div>
+    <div class="menu-item burger">
+      <img src="https://images.unsplash.com/photo-1565299585323-38174c4a6b2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Double Burger">
+      <div class="menu-info">
+        <h3>Double Burger</h3>
+        <p>Two beef patties, double cheese, caramelized onions.</p>
+        <span class="price">$16.99</span>
+      </div>
+    </div>
+    <div class="menu-item burger">
+      <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mushroom Swiss Burger">
+      <div class="menu-info">
+        <h3>Mushroom Swiss</h3>
+        <p>Beef patty topped with sautéed mushrooms and Swiss cheese.</p>
+        <span class="price">$14.99</span>
+      </div>
+    </div>
+
+    <!-- Steak items (existing + new) -->
+    <div class="menu-item steak">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Grilled Steak">
+      <div class="menu-info">
+        <h3>Grilled Steak</h3>
+        <p>8 oz sirloin, garlic butter, served with seasonal veggies.</p>
+        <span class="price">$24.99</span>
+      </div>
+    </div>
+    <div class="menu-item steak">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pepper Steak">
+      <div class="menu-info">
+        <h3>Pepper Steak</h3>
+        <p>Ribeye with crushed peppercorns, brandy cream sauce.</p>
+        <span class="price">$28.99</span>
+      </div>
+    </div>
+
+    <!-- Salad items (new) -->
+    <div class="menu-item salad">
+      <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Caesar Salad">
+      <div class="menu-info">
+        <h3>Caesar Salad</h3>
+        <p>Crisp romaine, parmesan, croutons, house-made Caesar dressing.</p>
+        <span class="price">$9.99</span>
+      </div>
+    </div>
+    <div class="menu-item salad">
+      <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Greek Salad">
+      <div class="menu-info">
+        <h3>Greek Salad</h3>
+        <p>Feta, olives, cucumber, tomato, red onion, oregano vinaigrette.</p>
+        <span class="price">$10.99</span>
+      </div>
+    </div>
+
+    <!-- Dessert items (new) -->
+    <div class="menu-item dessert">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chocolate Cake">
+      <div class="menu-info">
+        <h3>Chocolate Lava Cake</h3>
+        <p>Warm chocolate cake with molten center, vanilla ice cream.</p>
+        <span class="price">$7.99</span>
+      </div>
+    </div>
+    <div class="menu-item dessert">
+      <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cheesecake">
+      <div class="menu-info">
+        <h3>New York Cheesecake</h3>
+        <p>Creamy cheesecake with graham crust, berry coulis.</p>
+        <span class="price">$6.99</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION (new) -->
+<section id="testimonials">
+  <h2>What Our Guests Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sarah J.">
+      <h4>Sarah Johnson</h4>
+      <div class="position">Food Blogger</div>
+      <p>"The best steak I've ever had! Impeccable service and cozy vibe. Highly recommend the double burger too."</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Michael T.">
+      <h4>Michael Tan</h4>
+      <div class="position">Regular Guest</div>
+      <p>"Golden Spoon never disappoints. Their desserts are to die for, and the staff always makes us feel welcome."</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://images.unsplash.com/photo-1494790108777-2fd3fb1aeefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Emily R.">
+      <h4>Emily Rodriguez</h4>
+      <div class="position">Event Planner</div>
+      <p>"We held a corporate dinner here. Everything was perfect—food, ambiance, and the team went above and beyond."</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION (expanded) -->
+<section id="gallery">
+  <h2>Restaurant Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dining area">
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bar">
+    <img src="https://images.unsplash.com/photo-1541542684-4a5b45cddf38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Plated dish">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gourmet meal">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cocktails">
+    <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chef at work">
+  </div>
+</section>
+
+<!-- CONTACT SECTION (new) -->
+<section id="contact">
+  <h2>Visit or Contact Us</h2>
+  <div class="contact-container">
+    <div class="contact-info">
+      <h3>📍 Golden Spoon</h3>
+      <p><i>📍</i> 123 Main Street, New York, NY 10001</p>
+      <p><i>📞</i> <a href="tel:+8801234567890" style="color:#333;">+880 1234 567890</a></p>
+      <p><i>✉️</i> hello@goldenspoon.com</p>
+      <p><i>🕒</i> Mon-Sun: 11:00 AM – 11:00 PM</p>
+      <button class="btn" id="contactReserve" style="margin-top: 20px;">Reserve Now</button>
+    </div>
+    <div class="map-placeholder">
+      <!-- map background image with overlay text -->
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <img src="" alt="">
+</div>
+
+<!-- RESERVATION MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Reserve Table</h3>
+    <form id="bookingForm">
+      <input id="name" placeholder="Full Name" required>
+      <input id="email" type="email" placeholder="Email Address" required>
+      <input id="date" type="date" required>
+      <input id="guests" placeholder="Number of Guests" required>
+      <button class="btn" type="submit">Confirm Reservation</button>
+    </form>
+    <p id="status"></p>
+  </div>
+</div>
+
+<!-- FOOTER (enhanced) -->
+<footer>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#" id="footerReserve">Reserve</a>
+  </div>
+  <p>© 2026 Golden Spoon Restaurant. All rights reserved.</p>
+  <p style="color:#777; font-size:0.9rem;">Designed with ❤️ for food lovers</p>
+</footer>
+
+<script>
+  // ========== CONFIGURATION (placeholders) ==========
+  const phone = "8801234567890";                // WhatsApp number
+  const googleScriptURL = "YOUR_GOOGLE_SCRIPT_URL";  // Replace with your Apps Script URL
+  emailjs.init("YOUR_PUBLIC_KEY");               // Replace with your EmailJS public key
+
+  // ========== SCROLL PROGRESS ==========
+  window.onscroll = function() {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    document.getElementById("progress").style.width = scrolled + "%";
+  };
+
+  // ========== MENU FILTER (works with new categories) ==========
+  function filterMenu(category) {
+    let items = document.querySelectorAll(".menu-item");
+    items.forEach(item => {
+      if (category === "all") {
+        item.style.display = "block";
+      } else if (item.classList.contains(category)) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  }
+
+  // ========== LIGHTBOX FOR GALLERY ==========
+  let images = document.querySelectorAll(".gallery-grid img");
+  let lightbox = document.getElementById("lightbox");
+  let lightboxImg = lightbox.querySelector("img");
+
+  images.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightboxImg.src = img.src;
+    });
+  });
+
+  lightbox.onclick = () => {
+    lightbox.style.display = "none";
+  };
+
+  // ========== MODAL OPEN / CLOSE ==========
+  let modal = document.getElementById("modal");
+
+  function openModal() {
+    modal.style.display = "flex";
+  }
+
+  document.getElementById("reserveBtn").onclick = openModal;
+  document.getElementById("heroReserve").onclick = openModal;
+  document.getElementById("contactReserve").onclick = openModal;
+  document.getElementById("footerReserve").onclick = openModal;
+
+  window.onclick = function(e) {
+    if (e.target == modal) {
+      modal.style.display = "none";
+    }
+  };
+
+  // ========== RESERVATION FORM HANDLER ==========
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let date = document.getElementById("date").value;
+    let guests = document.getElementById("guests").value.trim();
+
+    if (!name || !email || !date || !guests) {
+      document.getElementById("status").innerText = "Please fill all fields.";
+      return;
+    }
+
+    // WhatsApp message
+    let message = `Reservation Request:%0AName: ${name}%0AEmail: ${email}%0ADate: ${date}%0AGuests: ${guests}`;
+    let whatsappURL = `https://wa.me/${phone}?text=${message}`;
+
+    // Google Sheets (placeholder - replace with actual URL)
+    fetch(googleScriptURL, {
+      method: "POST",
+      mode: "no-cors", // to avoid CORS in demo
+      body: new URLSearchParams({ name, email, date, guests })
+    }).catch(err => console.log("Sheets log:", err));
+
+    // EmailJS (replace with your service/template IDs)
+    emailjs.send("service_id", "template_id", {
+      name: name,
+      email: email,
+      date: date,
+      guests: guests
+    }).then(() => {
+      console.log("Email sent");
+    }).catch(err => console.log("Email error:", err));
+
+    // Open WhatsApp
+    window.open(whatsappURL, "_blank");
+
+    document.getElementById("status").innerText = "✅ Reservation sent successfully!";
+    this.reset();
+
+    // Optionally close modal after 2 seconds
+    setTimeout(() => {
+      modal.style.display = "none";
+      document.getElementById("status").innerText = "";
+    }, 2000);
+  });
+</script>
+
+<!-- Add a small style for contact icons (if not using font awesome, just text) -->
+</body>
+</html>
+
+based on this code i want to learn by project based learning. so assume that you are a teacher with 20 years of experience. so teach me from beginning to end. like how project design, how to start, chunk with very tiny part, and write code line by line. after finished one part then move to next

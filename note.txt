@@ -1,0 +1,43 @@
+The Correct Learning Path for This Project
+============================================
+Stage 1 — Project thinking (how professionals design a website)
+Stage 2 — HTML skeleton
+Stage 3 — Navbar
+Stage 4 — Hero section
+Stage 5 — About section
+Stage 6 — Menu grid
+Stage 7 — Gallery
+Stage 8 — Modal (popup)
+Stage 9 — JavaScript interactivity
+Stage 10 — Real world integrations
+
+
+Stage 1 - How Professionals Design a Website 
+Before writing code, professionals answer 4 questions. 
+1. What is the goal? 
+- Goal of this landing page 'Get customers to reserve a table' 
+Everything on the page must push toward this action 
+
+2. What sections are neeeded? 
+- Navbar 
+- Hero 
+- About 
+- Menu 
+- Testimonials 
+- Gallery 
+- Contact 
+- Footer 
+
+3. What components are reusable? 
+- menu card 
+- testimonial card 
+- gallery image 
+- buttons 
+
+4. What interactions are needed? 
+- menu filtering 
+- gallery lightbox 
+- reservation modal 
+- form submission 
+- scroll progress bar 
+
