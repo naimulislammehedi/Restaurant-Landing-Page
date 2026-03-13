@@ -4,9 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Golden Spoon</title>
+
+    <!-- GOOGLE FONTS -->
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <nav></nav>
+    <!-- Stage 3 - Navbar -->
+    <nav>
+        <!-- 
+        Before writing code, think like a UI engineer. A professional navbar usually has 3 zones: 
+        [Golden Spoon | About   Menu    Gallery    Contact  | Reserve]
+        -->
+        <!-- LOGO -->
+         <div class="logo">
+            <h2>Golden Spoon</h2>
+         </div>
+
+         <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+         </ul>
+
+         <!-- Call to action button -->
+         <button class="reserve-btn">Reserve</button>
+         <!-- Important principle: Every landing page needs one primary action -->
+    </nav>
 
     <section id="hero"></section>
 
